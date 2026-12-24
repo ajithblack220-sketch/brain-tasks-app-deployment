@@ -89,3 +89,53 @@ No dependencies are required
 No build process is required
 
 No package.json is needed
+## Phase 9 – GitHub Actions CI/CD Automation
+
+### Objective
+Automate Docker image building and Kubernetes deployment using GitHub Actions and a self-hosted runner on Ubuntu WSL.
+
+### Tools Used
+- GitHub Actions
+- GitHub Self-hosted Runner
+- Docker
+- Minikube
+- Kubernetes
+- Ubuntu WSL
+
+### Workflow Process
+1. GitHub Actions triggers when changes are pushed to the `main` branch.
+2. The self-hosted runner checks out the repository.
+3. Docker builds the Brain Tasks application image.
+4. The image is loaded into the local Minikube cluster.
+5. Kubernetes deployment and service manifests are applied.
+6. The deployment status, pods and services are verified.
+
+### Kubernetes Deployment Verification
+
+- Deployment: `brain-tasks-deployment`
+- Desired replicas: 2
+- Available replicas: 2
+- Pod status: Running
+- Service: `brain-tasks-service`
+- Service type: NodePort
+- NodePort: `30081`
+
+### Application Verification
+
+The application was tested successfully using curl.
+
+```bash
+curl -I http://127.0.0.1:45461
+```
+
+Result: `HTTP/1.1 200 OK`
+
+### CI/CD Result
+
+- GitHub self-hosted runner connected successfully.
+- Three GitHub Actions deployment runs completed successfully.
+- Docker image built successfully.
+- Kubernetes deployment verified with two running pods.
+- Application returned HTTP 200 OK.
+
+**Note:** This implementation uses local Minikube and a self-hosted GitHub Actions runner instead of paid AWS EKS and AWS CodeBuild/CodePipeline infrastructure.
